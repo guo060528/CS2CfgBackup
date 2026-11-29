@@ -71,6 +71,57 @@
     return fmtDate(new Date(Number(epoch) * 1000));
   }
 
+  // ------------------------------------------------------------------ theme
+  const THEME_KEY = "cs2cfg-theme";
+
+  function currentTheme() {
+    return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+  }
+
+  function syncThemeButton() {
+    const btn = $("#btn-theme");
+    if (!btn) return;
+    const label = currentTheme() === "light" ? "切换到深色主题" : "切换到浅色主题";
+    btn.setAttribute("aria-label", label);
+    btn.title = label;
+  }
+
+  function applyTheme(theme, persist = true) {
+    const next = theme === "light" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", next === "light" ? "#f4f5f7" : "#0a0c10");
+    if (persist) {
+      try {
+        localStorage.setItem(THEME_KEY, next);
+      } catch {
+        /* storage may be unavailable; the theme still applies for this session */
+      }
+    }
+    syncThemeButton();
+  }
+
+  function toggleTheme() {
+    const root = document.documentElement;
+    root.classList.add("theme-transition");
+    applyTheme(currentTheme() === "light" ? "dark" : "light");
+    window.setTimeout(() => root.classList.remove("theme-transition"), 260);
+  }
+
+  function initTheme() {
+    applyTheme(currentTheme(), false);
+    $("#btn-theme")?.addEventListener("click", toggleTheme);
+    window.matchMedia?.("(prefers-color-scheme: light)")?.addEventListener?.("change", (event) => {
+      let saved = null;
+      try {
+        saved = localStorage.getItem(THEME_KEY);
+      } catch {
+        saved = null;
+      }
+      if (!saved) applyTheme(event.matches ? "light" : "dark", false);
+    });
+  }
+
   async function api(path, options = {}) {
     const method = options.method || "GET";
     const headers = {};
@@ -553,6 +604,7 @@
     });
   }
 
+  initTheme();
   bindEvents();
   loadState({ loading: true });
 })();

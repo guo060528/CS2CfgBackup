@@ -4,8 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="csrf-token" content="{{ csrf_token }}">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0a0c10">
   <title>{{ app_name }}</title>
   <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}">
+  <script src="{{ url_for('static', filename='theme.js') }}"></script>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
@@ -30,6 +33,8 @@
     <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.2"/></symbol>
     <symbol id="i-gamepad" viewBox="0 0 24 24"><path d="M7 8h10a5 5 0 0 1 4.7 6.8l-1.2 3.1a2 2 0 0 1-3.3.7L15 16H9l-2.2 2.6a2 2 0 0 1-3.3-.7l-1.2-3.1A5 5 0 0 1 7 8Z"/><path d="M8 11v3M6.5 12.5h3M16 12h.2M18 14h.2"/></symbol>
     <symbol id="i-zip" viewBox="0 0 24 24"><path d="M6 3h12v18H6V3Z"/><path d="M12 3v3M12 8v2M12 12v2M12 16v2M9 21h6"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></symbol>
   </svg>
 
   <header class="topbar">
@@ -46,6 +51,10 @@
     </nav>
     <div class="top-actions">
       <span class="env-badge" id="env-badge"><span class="dot"></span><span id="env-text">正在检测…</span></span>
+      <button class="btn btn-ghost btn-sm btn-icon theme-toggle" id="btn-theme" type="button" title="切换到浅色主题" aria-label="切换到浅色主题">
+        <svg class="icon icon-sun"><use href="#i-sun"></use></svg>
+        <svg class="icon icon-moon"><use href="#i-moon"></use></svg>
+      </button>
       <button class="btn btn-ghost btn-sm" id="btn-refresh" type="button"><svg class="icon"><use href="#i-refresh"></use></svg> 刷新</button>
       <button class="btn btn-ghost btn-sm" id="btn-settings" type="button"><svg class="icon"><use href="#i-settings"></use></svg> 设置</button>
     </div>
