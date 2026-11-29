@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>{{ app_name }}</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <svg class="icon-sprite" aria-hidden="true">
+    <symbol id="i-logo" viewBox="0 0 24 24"><path d="M12 2.5 20 6v5.4c0 5.2-3.4 8.6-8 10.1-4.6-1.5-8-4.9-8-10.1V6l8-3.5Z"/><path d="M8.2 12.1h2.3l1.1-2.6 1.6 5.2 1.2-2.6h1.4"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.9-3M4 5v5h5M4 13a8 8 0 0 0 14.9 3M20 19v-5h-5"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.6v-.2h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6.5h6l2 2h10v10.8a1.7 1.7 0 0 1-1.7 1.7H4.7A1.7 1.7 0 0 1 3 19.3V6.5Z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6V3Z"/><path d="M14 3v5h5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 14h9l1-14M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-restore" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 5v5h5"/><path d="M12 8v4l3 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 9v5M12 17.5v.2"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3.5"/><path d="M4 5.5v6c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5v-6M4 11.5v6c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5v-6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5 20 6v5.4c0 5.2-3.4 8.6-8 10.1-4.6-1.5-8-4.9-8-10.1V6l8-3.5Z"/><path d="m8.5 12 2.2 2.2 4.8-4.8"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></symbol>
+    <symbol id="i-broom" viewBox="0 0 24 24"><path d="m14 4 6 6M4 20l7-7 3 3-7 7H4v-3Z"/><path d="m11 13 3-3"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.2"/></symbol>
+    <symbol id="i-gamepad" viewBox="0 0 24 24"><path d="M7 8h10a5 5 0 0 1 4.7 6.8l-1.2 3.1a2 2 0 0 1-3.3.7L15 16H9l-2.2 2.6a2 2 0 0 1-3.3-.7l-1.2-3.1A5 5 0 0 1 7 8Z"/><path d="M8 11v3M6.5 12.5h3M16 12h.2M18 14h.2"/></symbol>
+    <symbol id="i-zip" viewBox="0 0 24 24"><path d="M6 3h12v18H6V3Z"/><path d="M12 3v3M12 8v2M12 12v2M12 16v2M9 21h6"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-logo"><svg class="icon"><use href="#i-logo"></use></svg></span>
+      <div>
+        <h1>CS2 配置备份助手</h1>
+        <p>cfg / 平台配置 · 换电脑迁移</p>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="视图">
+      <button class="tab is-active" data-tab="files" type="button">配置备份</button>
+      <button class="tab" data-tab="history" type="button">备份历史 <span class="tab-count" id="history-tab-count">0</span></button>
+    </nav>
+    <div class="top-actions">
+      <span class="env-badge" id="env-badge"><span class="dot"></span><span id="env-text">正在检测…</span></span>
+      <button class="btn btn-ghost btn-sm" id="btn-refresh" type="button"><svg class="icon"><use href="#i-refresh"></use></svg> 刷新</button>
+      <button class="btn btn-ghost btn-sm" id="btn-settings" type="button"><svg class="icon"><use href="#i-settings"></use></svg> 设置</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="view" id="view-files">
+      <div class="stats-grid">
+        <article class="stat-card">
+          <span class="stat-icon accent"><svg class="icon"><use href="#i-file"></use></svg></span>
+          <div class="stat-body"><span class="stat-label">检测到的 cfg</span><strong id="stat-total">—</strong><span class="stat-sub" id="stat-total-sub">等待扫描</span></div>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon green"><svg class="icon"><use href="#i-check"></use></svg></span>
+          <div class="stat-body"><span class="stat-label">已选择</span><strong id="stat-selected">—</strong><span class="stat-sub" id="stat-selected-sub">推荐文件已默认选中</span></div>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon blue"><svg class="icon"><use href="#i-database"></use></svg></span>
+          <div class="stat-body"><span class="stat-label">备份体积</span><strong id="stat-size">—</strong><span class="stat-sub" id="stat-size-sub">压缩后更小</span></div>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon violet"><svg class="icon"><use href="#i-gamepad"></use></svg></span>
+          <div class="stat-body"><span class="stat-label">平台检测</span><strong id="stat-platforms">—</strong><span class="stat-sub" id="stat-platforms-sub">CS2 · 5E · 完美平台</span></div>
+        </article>
+      </div>
+
+      <div class="notice">
+        <svg class="icon"><use href="#i-info"></use></svg>
+        <div>
+          <b>5E 和完美平台的配置会分开识别。</b>
+          5E 的独立 cfg 在 <code>%APPDATA%\5E对战平台\cfg</code>；完美平台常用 <code>pwa_userconfig*</code> / <code>pwa_keybind*</code> 文件。机器相关配置默认不选，避免换电脑后分辨率或显卡设置不兼容。
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <label class="search-box">
+          <svg class="icon"><use href="#i-search"></use></svg>
+          <input id="cfg-search" type="search" placeholder="搜索文件名、平台或路径…" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="toolbar-right">
+          <button class="btn btn-ghost btn-sm" id="btn-select-recommended" type="button"><svg class="icon"><use href="#i-broom"></use></svg> 全选推荐</button>
+          <button class="btn btn-ghost btn-sm" id="btn-clear" type="button">清空选择</button>
+          <button class="btn btn-primary" id="btn-backup" type="button"><svg class="icon"><use href="#i-database"></use></svg> 立即备份 <span id="backup-count"></span></button>
+        </div>
+      </div>
+
+      <div class="filter-row" id="file-filters" role="group" aria-label="筛选 cfg">
+        <button class="chip is-active" data-filter="all" type="button">全部 <span data-count="all">0</span></button>
+        <button class="chip" data-filter="portable" type="button">推荐备份 <span data-count="portable">0</span></button>
+        <button class="chip" data-filter="machine" type="button">机器相关 <span data-count="machine">0</span></button>
+        <button class="chip" data-filter="CS2" type="button">CS2 <span data-count="CS2">0</span></button>
+        <button class="chip" data-filter="Steam账号" type="button">Steam 账号 <span data-count="Steam账号">0</span></button>
+        <button class="chip" data-filter="5E" type="button">5E <span data-count="5E">0</span></button>
+        <button class="chip" data-filter="完美平台" type="button">完美平台 <span data-count="完美平台">0</span></button>
+        <button class="chip" data-filter="system" type="button">系统/缓存 <span data-count="system">0</span></button>
+      </div>
+
+      <div class="table-card">
+        <table class="cfg-table">
+          <thead>
+            <tr>
+              <th class="col-check"><input type="checkbox" id="check-all" aria-label="全选推荐文件"></th>
+              <th>文件</th>
+              <th>来源 / 平台</th>
+              <th>类型</th>
+              <th>大小</th>
+              <th>修改时间</th>
+              <th class="col-actions">操作</th>
+            </tr>
+          </thead>
+          <tbody id="cfg-body"></tbody>
+        </table>
+        <div class="empty-state compact" id="cfg-empty" hidden>
+          <span class="empty-icon"><svg class="icon"><use href="#i-folder"></use></svg></span>
+          <h2>没有找到 cfg 文件</h2>
+          <p>请确认 Steam / CS2 已安装，或在设置中手动指定 cfg 目录。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-history" hidden>
+      <div class="section-head">
+        <div>
+          <h2>备份历史</h2>
+          <p>每个 zip 都是独立可移植的，复制到新电脑后也能直接恢复。</p>
+        </div>
+        <div class="toolbar-right">
+          <button class="btn btn-ghost btn-sm" id="btn-open-backups" type="button"><svg class="icon"><use href="#i-folder"></use></svg> 打开备份文件夹</button>
+          <button class="btn btn-ghost btn-sm" id="btn-refresh-history" type="button"><svg class="icon"><use href="#i-refresh"></use></svg> 刷新</button>
+        </div>
+      </div>
+      <div class="backup-list" id="backup-list"></div>
+      <div class="empty-state" id="history-empty" hidden>
+        <span class="empty-icon"><svg class="icon"><use href="#i-zip"></use></svg></span>
+        <h2>还没有备份</h2>
+        <p>回到“配置备份”，选好文件后点“立即备份”。</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="modal-settings" hidden>
+    <div class="modal-backdrop" data-close="settings"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="modal-head">
+        <div><h2 id="settings-title">路径设置</h2><p>留空会自动检测；只有检测不到时才需要手动填写。</p></div>
+        <button class="icon-btn" data-close="settings" type="button" aria-label="关闭"><svg class="icon"><use href="#i-x"></use></svg></button>
+      </div>
+      <div class="form-grid">
+        <label class="field"><span>Steam 根目录</span><input id="set-steam" type="text" placeholder="例如 D:\Program Files (x86)\Steam"></label>
+        <label class="field"><span>CS2 cfg 目录</span><input id="set-game" type="text" placeholder="例如 E:\SteamLibrary\...\game\csgo\cfg"></label>
+        <label class="field"><span>5E 平台 cfg 目录</span><input id="set-fivee" type="text" placeholder="例如 C:\Users\你\AppData\Roaming\5E对战平台\cfg"></label>
+        <label class="field"><span>完美平台 cfg 目录（可选）</span><input id="set-pwa" type="text" placeholder="一般留空，pwa_* 文件会从 CS2 cfg 中识别"></label>
+        <label class="field field-wide"><span>备份保存目录</span><input id="set-backup" type="text" placeholder="留空 = 程序旁边的 backups 文件夹"></label>
+      </div>
+      <div class="detected-paths" id="detected-paths"></div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" data-close="settings" type="button">取消</button>
+        <button class="btn btn-primary" id="btn-save-settings" type="button">保存并重新扫描</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-restore" hidden>
+    <div class="modal-backdrop" data-close="restore"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="restore-title">
+      <div class="modal-head">
+        <div><h2 id="restore-title">恢复备份</h2><p id="restore-name">—</p></div>
+        <button class="icon-btn" data-close="restore" type="button" aria-label="关闭"><svg class="icon"><use href="#i-x"></use></svg></button>
+      </div>
+      <div class="restore-summary" id="restore-summary"></div>
+      <div class="radio-stack">
+        <label class="radio-line">
+          <input type="radio" name="restore-mode" value="portable" checked>
+          <span><b>仅恢复推荐配置</b><small>只写入便携 cfg、键位、平台配置；不碰分辨率和机器硬件设置。</small></span>
+        </label>
+        <label class="radio-line">
+          <input type="radio" name="restore-mode" value="all">
+          <span><b>包含机器相关配置</b><small>同时恢复 cs2_video.txt / cs2_machine_convars.vcfg，换机后可能需要重新调整。</small></span>
+        </label>
+      </div>
+      <div class="warning-box"><svg class="icon"><use href="#i-alert"></use></svg><span>恢复前会自动把将被覆盖的当前文件打包成 <code>pre-restore</code> 备份，可随时回滚。</span></div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" data-close="restore" type="button">取消</button>
+        <button class="btn btn-primary" id="btn-confirm-restore" type="button"><svg class="icon"><use href="#i-restore"></use></svg> 开始恢复</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-delete" hidden>
+    <div class="modal-backdrop" data-close="delete"></div>
+    <div class="modal-card modal-small" role="dialog" aria-modal="true" aria-labelledby="delete-title">
+      <div class="modal-head">
+        <div><h2 id="delete-title">删除备份</h2><p id="delete-name">—</p></div>
+        <button class="icon-btn" data-close="delete" type="button" aria-label="关闭"><svg class="icon"><use href="#i-x"></use></svg></button>
+      </div>
+      <p class="modal-text">只会删除这个 zip 备份，不会影响当前 CS2 配置。删除后无法撤销。</p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" data-close="delete" type="button">取消</button>
+        <button class="btn btn-danger" id="btn-confirm-delete" type="button"><svg class="icon"><use href="#i-trash"></use></svg> 删除备份</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="loading" id="loading" hidden>
+    <div class="loading-card"><span class="spinner"></span><strong id="loading-title">处理中…</strong><p id="loading-text">正在处理 cfg 文件</p></div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
